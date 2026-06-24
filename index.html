@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Futuro ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background: radial-gradient(circle at top,#1a1a2e,#0f0f16);
+color:white;
+overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+/* 💖 NOMBRES CON COLOR DIFERENTE AL CORAZÓN */
+.title-names{
+font-size:3rem;
+font-weight:bold;
+}
+
+.name{
+background: linear-gradient(90deg,#7afcff,#4facfe);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.heart-title{
+color:#ff2e7a;
+}
+
+.hero p{
+margin-top:10px;
+opacity:0.9;
+}
+
+.btn{
+margin-top:20px;
+padding:15px 30px;
+border:none;
+border-radius:40px;
+background:linear-gradient(90deg,#ff4f9a,#ff2e7a);
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* SECCIONES */
+.section{
+padding:70px 20px;
+max-width:900px;
+margin:auto;
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.title{
+text-align:center;
+font-size:2rem;
+margin-bottom:30px;
+}
+
+/* CHAT */
+.chat{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border-radius:20px;
+padding:20px;
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.msg{
+padding:12px 15px;
+border-radius:20px;
+max-width:80%;
+opacity:0;
+transform:translateY(10px);
+animation:fadeMsg .5s forwards;
+}
+
+.left{background:#2a2a3d;align-self:flex-start;}
+.right{background:linear-gradient(90deg,#ff4f9a,#ff2e7a);align-self:flex-end;}
+
+@keyframes fadeMsg{
+to{opacity:1;transform:translateY(0);}
+}
+
+/* TINDER */
+.tinder{
+position:relative;
+width:300px;
+height:420px;
+margin:0 auto;
+}
+
+.cardTinder{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 20px 40px rgba(0,0,0,0.5);
+cursor:grab;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* IMÁGENES */
+.cardTinder img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* ORDEN */
+.cardTinder:nth-child(1){z-index:4;}
+.cardTinder:nth-child(2){z-index:3;}
+.cardTinder:nth-child(3){z-index:2;}
+.cardTinder:nth-child(4){z-index:1;}
+
+/* HEARTS */
+.heart{
+position:fixed;
+color:#ff5ca8;
+animation:float 8s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-100px);opacity:0;}
+}
+
+/* CARTA */
+.letter-container{
+display:flex;
+justify-content:center;
+margin-top:40px;
+}
+
+.envelope{
+width:300px;
+height:200px;
+background:#ff4f9a;
+border-radius:15px;
+position:relative;
+cursor:pointer;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+transition:0.5s;
+}
+
+.envelope:before{
+content:"💌";
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:40px;
+}
+
+.letter{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+color:#333;
+padding:20px;
+border-radius:15px;
+transform:translateY(100%);
+transition:0.6s;
+overflow:auto;
+}
+
+.envelope.open .letter{
+transform:translateY(0);
+}
+
+/* YouTube oculto */
+iframe{
+position:absolute;
+width:1px;
+height:1px;
+opacity:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MÚSICA -->
+<iframe id="music"
+src="https://www.youtube.com/embed/5q2kG7F1F7A?enablejsapi=1"
+allow="autoplay">
+</iframe>
+
+<!-- HERO -->
+<section class="hero">
+
+<div class="title-names">
+<span class="name">Helen</span>
+<span class="heart-title">❤️</span>
+<span class="name">Christopher</span>
+</div>
+
+<p>Desliza, recuerda y siente nuestra historia...</p>
+
+<button class="btn" onclick="startApp()">Entrar ❤️</button>
+</section>
+
+<!-- CHAT -->
+<section class="section">
+<h2 class="title">💬 Nuestros Mensajes</h2>
+
+<div class="chat">
+<div class="msg left">Hola amor ❤️</div>
+<div class="msg right">Hola mi vida 😍</div>
+<div class="msg left">Te extraño</div>
+<div class="msg right">Yo más 💖</div>
+<div class="msg left">¿Siempre estaremos juntos?</div>
+<div class="msg right">Siempre ❤️</div>
+</div>
+</section>
+
+<!-- CARTA -->
+<section class="section">
+<h2 class="title">💌 Carta de Amor</h2>
+
+<div class="letter-container">
+<div class="envelope" onclick="this.classList.toggle('open')">
+<div class="letter">
+<h3>Para ti ❤️</h3>
+<p>
+Eres mi lugar favorito en el mundo.<br><br>
+No importa el tiempo ni la distancia…<br>
+siempre serás mi historia más bonita 💖<br><br>
+Te amo.
+</p>
+</div>
+</div>
+</div>
+
+</section>
+
+<!-- TINDER -->
+<section class="section">
+<h2 class="title">📸 Recuerdos</h2>
+
+<div class="tinder">
+
+<div class="cardTinder">
+<img src="foto1.jpg">
+</div>
+
+<div class="cardTinder">
+<img src="foto2.jpg">
+</div>
+
+<div class="cardTinder">
+<img src="foto3.jpg">
+</div>
+
+<div class="cardTinder">
+<img src="foto4.jpg">
+</div>
+
+</div>
+</section>
+
+<script>
+
+function startApp(){
+
+document.querySelectorAll('.section').forEach((s,i)=>{
+setTimeout(()=>{
+s.style.opacity=1;
+s.style.transform="translateY(0)";
+},i*300);
+});
+
+startChat();
+startHearts();
+startMusic();
+}
+
+/* CHAT */
+function startChat(){
+document.querySelectorAll(".msg").forEach((m,i)=>{
+m.style.animationDelay = (i*0.4)+"s";
+m.style.opacity = 1;
+});
+}
+
+/* CORAZONES */
+function startHearts(){
+setInterval(()=>{
+const h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},500);
+}
+
+/* MÚSICA */
+function startMusic(){
+const iframe=document.getElementById("music");
+iframe.src += "&autoplay=1";
+}
+
+/* SWIPE */
+document.querySelectorAll(".cardTinder").forEach(card=>{
+let startX=0;
+
+card.addEventListener("touchstart",(e)=>{
+startX=e.touches[0].clientX;
+});
+
+card.addEventListener("touchend",(e)=>{
+let endX=e.changedTouches[0].clientX;
+
+if(endX-startX>80){
+card.style.transform="translateX(300px) rotate(20deg)";
+card.style.opacity="0";
+}
+else if(startX-endX>80){
+card.style.transform="translateX(-300px) rotate(-20deg)";
+card.style.opacity="0";
+}
+});
+});
+
+</script>
+
+</body>
+</html>
